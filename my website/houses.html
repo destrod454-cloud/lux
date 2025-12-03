@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Houses for Sale | VERIFIED LUXURY HOMES</title>
+<link rel="stylesheet" href="homepage.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: #333;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 0;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background-color: rgb(183, 206, 255);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: opacity 0.3s ease;
+  }
+
+  .hero, .listings, footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 201;
+  }
+
+  .navbar a { text-decoration: none; color: #333; padding: 5px 10px; font-weight: 500; }
+  .navbar a:hover { text-decoration: underline; }
+
+  .dropdown { position: relative; }
+  .dropdown-btn {
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: rgb(8, 8, 8);
+    border-radius: 5px;
+    font-size: 0.9rem;
+  }
+  .dropdown-btn:hover { background-color: #0056b3; }
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background-color: transparent;
+    min-width: 150px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    z-index: 300;
+  }
+  .dropdown-content.show { display: block; }
+  .dropdown-content a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+  }
+  .dropdown-content a:hover { background-color: #f0f0f0; }
+
+  .hero {
+    background: url('https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    padding: 80px 20px 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  .hero h2 { font-size: 1.2rem; margin-bottom: 20px; }
+  .search-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .search-box input, .search-box select, .search-box button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  .search-box button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  .search-box button:hover { background-color: #0056b3; }
+
+  .listings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    margin: 20px;
+    width: 300px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .card .info { padding: 10px; }
+  .card h3 { margin: 10px 0; }
+  .card p { margin: 5px 0; }
+  .card .cart-btn {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .card .cart-btn:hover { background-color: #0056b3; }
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+  <div class="logo" style="display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: bold;">
+    <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="House Logo" style="width: 30px; height: 30px;">
+    Houses for Sale
+  </div>
+  <nav>
+    <div class="navbar">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('listingsMenu')">Listings ▼</button>
+        <div class="dropdown-content" id="listingsMenu">
+          <a href="apartments.html">Apartments</a>
+          <a href="houses.html">Houses</a>
+          <a href="condos.html">Condos</a>
+          <a href="homepage.html">All</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('agentsMenu')">Agents ▼</button>
+        <div class="dropdown-content" id="agentsMenu">
+          <a href="top.html">Top Agents</a>
+          <a href="near.html">Nearby Agents</a>
+          <a href="agent.html">New Agents</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="reg.html">Sign up</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Luxury Houses for Sale</h1>
+  <h2>Modern • Beachfront • Suburban — verified listings only</h2>
+  <div class="search-box">
+    <input type="text" placeholder="Search by city or zip">
+    <select>
+      <option>Any beds</option>
+      <option>1+ beds</option>
+      <option>2+ beds</option>
+      <option>3+ beds</option>
+    </select>
+    <button>Search</button>
+  </div>
+</section>
+
+<section id="listings" class="listings"></section>
+
+<footer>
+  © 2025 VERIFIED LUXURY HOMES. Contact us +1 (314) 266-8392.
+</footer>
+
+<script>
+function toggleDropdown(id) {
+  document.getElementById(id).classList.toggle("show");
+}
+
+// Close dropdowns when clicking outside
+document.addEventListener("click", function(e) {
+  if (!e.target.matches('.dropdown-btn')) {
+    document.querySelectorAll('.dropdown-content').forEach(menu => menu.classList.remove('show'));
+  }
+});
+
+// Fade header on scroll
+const header = document.getElementById("mainHeader");
+window.addEventListener("scroll", () => {
+  let scroll = window.scrollY;
+  header.style.opacity = Math.max(0, 1 - scroll / 300);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const listingsContainer = document.getElementById("listings");
+  const houses = [
+    { img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80", title: "Modern Suburban Home", details: "$850,000 • 3 Beds • 2 Baths • 1800 sqft", location: "Austin, TX" },
+    { img: "https://images.unsplash.com/photo-1600585154512-3d5f6d4a4e63?auto=format&fit=crop&w=1200&q=80", title: "Luxury Beach House", details: "$1,500,000 • 4 Beds • 3 Baths • 2500 sqft", location: "Miami, FL" },
+    { img: "https://images.unsplash.com/photo-1617104576129-887d8b4978dd?auto=format&fit=crop&w=1200&q=80", title: "Cozy Cottage", details: "$450,000 • 2 Beds • 1 Bath • 1200 sqft", location: "Portland, OR" },
+    { img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&w=1200&q=80", title: "Modern Urban Home", details: "$1,100,000 • 3 Beds • 2 Baths • 2000 sqft", location: "Chicago, IL" },
+    { img: "https://images.unsplash.com/photo-1616594039964-ae2e7104d2c3?auto=format&w=1200&q=80", title: "Luxury Mountain Villa", details: "$2,000,000 • 5 Beds • 4 Baths • 3200 sqft", location: "Denver, CO" },
+    { img: "https://images.unsplash.com/photo-1606813902914-7b66fb57f276?auto=format&w=1200&q=80", title: "Riverside Home", details: "$950,000 • 3 Beds • 2 Baths • 1800 sqft", location: "Sacramento, CA" },
+    { img: "https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&w=1200&q=80", title: "Countryside Retreat", details: "$1,200,000 • 4 Beds • 3 Baths • 2200 sqft", location: "Nashville, TN" },
+    { img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&w=1200&q=80", title: "City View Villa", details: "$1,800,000 • 3 Beds • 3 Baths • 2100 sqft", location: "San Francisco, CA" },
+    { img: "https://images.unsplash.com/photo-1628744445209-bc9c59d2b91f?auto=format&w=1200&q=80", title: "Modern Family Home", details: "$780,000 • 3 Beds • 2 Baths • 1600 sqft", location: "Seattle, WA" }
+  ];
+
+  let index = 0, perLoad = 3;
+  function loadMore() {
+    for (let i = 0; i < perLoad; i++) {
+      const house = houses[index % houses.length];
+      const img = new Image();
+      img.src = house.img;
+      img.onload = () => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${house.img}" alt="${house.title}">
+          <div class="info">
+            <h3>${house.title}</h3>
+            <p>${house.details}</p>
+            <p>${house.location}</p>
+            <button class="cart-btn">View Details</button>
+          </div>`;
+        listingsContainer.appendChild(card);
+        card.querySelector(".cart-btn").addEventListener("click", () => { window.location.href = "reg.html"; });
+      };
+      index++;
+    }
+  }
+
+  loadMore(); loadMore(); loadMore();
+
+  window.addEventListener("scroll", () => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 150) loadMore();
+  });
+});
+</script>
+</body>
+</html>

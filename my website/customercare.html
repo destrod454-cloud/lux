@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Care - Verified Luxury Homes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .back-arrow {
+      font-size: 1.5rem;
+      margin-right: 10px;
+      cursor: pointer;
+      color: #4a90e2;
+      text-decoration: none;
+    }
+
+    .back-arrow:hover { color: #357ABD; }
+
+    h1 {
+      color: #333;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #4a90e2;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:hover { background: #f1f7ff; }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: fixed; /* floats above table boundaries */
+      background: #fff;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      z-index: 10000;
+      border-radius: 8px;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .dropdown-content a:hover {
+      background: #f1f1f1;
+    }
+
+    .dropdown.open .dropdown-content {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="javascript:void(0)" class="back-arrow" onclick="goBack()">⬅</a>
+    <h1>Customer Care</h1>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile / WhatsApp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- John Doe -->
+      <tr>
+        <td>John Doe</td>
+        <td>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)">support@luxuryhomes.com ⬇</button>
+            <div class="dropdown-content">
+              <a href="mailto:support@luxuryhomes.com?subject=Property%20Inquiry&body=I%20just%20saw%20a%20listing%20that%20I%20would%20like%20to%20purchase.">Send Email</a>
+              <a href="#" onclick="navigator.clipboard.writeText('support@luxuryhomes.com');alert('Email copied!')">Copy Email</a>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)">+1 800 123 4567 ⬇</button>
+            <div class="dropdown-content">
+              <a href="tel:+18001234567">📞 Call</a>
+              <a href="https://wa.me/18001234567?text=I%20just%20saw%20a%20listing%20that%20I%20would%20like%20to%20purchase" target="_blank">💬 WhatsApp</a>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Jane Smith -->
+      <tr>
+        <td>Jane Smith</td>
+        <td>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)">help@luxuryhomes.com ⬇</button>
+            <div class="dropdown-content">
+              <a href="mailto:help@luxuryhomes.com?subject=Property%20Inquiry&body=I%20just%20saw%20a%20listing%20that%20I%20would%20like%20to%20purchase.">Send Email</a>
+              <a href="#" onclick="navigator.clipboard.writeText('help@luxuryhomes.com');alert('Email copied!')">Copy Email</a>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)">+1 900 654 3210 ⬇</button>
+            <div class="dropdown-content">
+              <a href="tel:+19006543210">📞 Call</a>
+              <a href="https://wa.me/19006543210?text=I%20just%20saw%20a%20listing%20that%20I%20would%20like%20to%20purchase" target="_blank">💬 WhatsApp</a>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    // ✅ Back button that always works
+    function goBack() {
+      if (document.referrer !== "") {
+        history.back();
+      } else {
+        window.location.href = "user.html"; // fallback page
+      }
+    }
+
+    // ✅ Dropdown toggle logic
+    function toggleDropdown(button) {
+      // Close any open dropdowns first
+      document.querySelectorAll('.dropdown').forEach(d => {
+        if (d !== button.parentElement) d.classList.remove('open');
+      });
+
+      // Toggle current dropdown
+      button.parentElement.classList.toggle('open');
+
+      // Position dropdown under button
+      const dropdown = button.nextElementSibling;
+      const rect = button.getBoundingClientRect();
+      dropdown.style.top = rect.bottom + "px";
+      dropdown.style.left = rect.left + "px";
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+      }
+    });
+  </script>
+
+</body>
+</html>

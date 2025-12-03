@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Verified Luxury Homes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .profile-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    .profile-container h2 {
+      color: #4a90e2;
+      margin-bottom: 1rem;
+    }
+
+    .profile-card {
+      background: #f0f4f8;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .profile-card p {
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .profile-card span.label {
+      font-weight: bold;
+      color: #4a90e2;
+    }
+
+    button {
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      background: #4a90e2;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #357ABD;
+    }
+
+    /* Preloader */
+    #preloader {
+      display: none;
+      position: fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background: transparent;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+      flex-direction:column;
+      font-size:1.2rem;
+      color:#333;
+    }
+
+    #preloader .spinner {
+      border:6px solid #f3f3f3; border-top:6px solid #4a90e2;
+      border-radius:50%; width:50px; height:50px;
+      animation: spin 1s linear infinite; margin-bottom:15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner"></div>
+    Redirecting...
+  </div>
+
+  <div class="profile-container">
+    <h2>User Profile</h2>
+    <div class="profile-card">
+      <p><span class="label">Username:</span> <span id="username"></span></p>
+      <p><span class="label">Email:</span> <span id="email"></span></p>
+      <p><span class="label">Password:</span> <span id="password"></span></p>
+    </div>
+    <button id="backBtn">Back to Dashboard</button>
+  </div>
+
+  <script>
+    const preloader = document.getElementById('preloader');
+
+    // Retrieve user data from localStorage
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+      document.getElementById('username').textContent = user.username;
+      document.getElementById('email').textContent = user.email;
+      document.getElementById('password').textContent = '••••••••'; // Mask password
+    } else {
+      alert("No user found! Please register first.");
+      window.location.href = "reg.html";
+    }
+
+    // Back to dashboard
+    document.getElementById('backBtn').addEventListener('click', () => {
+      preloader.style.display = "flex";
+      setTimeout(() => {
+        window.location.href = "user.html"; // redirect to your dashboard
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Reset with OTP</title>
+  <style>
+   body {
+  margin: 0;
+  height: 100vh;
+  display: flex;              /* centers container */
+  justify-content: center;    /* horizontally */
+  align-items: center;        /* vertically */
+  background-image: url("—Pngtree—handing over house keys to_18588584.png");
+  background-repeat: no-repeat;
+  background-size: cover;     /* makes it fill the screen */
+  background-position: center;/* keeps it centered */
+}
+
+    .reset-container {
+      background: transparent;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 1rem;
+      background: #4a90e2;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    .message {
+      text-align: center;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .success { color: #28a745; }
+    .error { color: #d9534f; }
+  </style>
+</head>
+<body>
+  <div class="reset-container">
+    <h2>Reset Password</h2>
+
+    <!-- Step 1: Enter email/phone -->
+    <div id="step1">
+      <input type="text" id="userContact" placeholder="Enter email or phone" required>
+      <button onclick="sendOTP()">Send OTP</button>
+    </div>
+
+    <!-- Step 2: Enter OTP -->
+    <div id="step2" style="display:none;">
+      <input type="text" id="otpInput" placeholder="Enter OTP" required>
+      <button onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <!-- Step 3: Set new password -->
+    <div id="step3" style="display:none;">
+      <input type="password" id="newPassword" placeholder="New Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button onclick="resetPassword()">Reset Password</button>
+    </div>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    let generatedOTP = "";
+
+    function sendOTP() {
+      const contact = document.getElementById("userContact").value;
+      if (!contact) {
+        showMessage("❌ Please enter your email or phone.", "error");
+        return;
+      }
+
+      // Generate random 6-digit OTP
+      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      showMessage("✅ OTP sent! (Demo OTP: " + generatedOTP + ")", "success");
+
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+    }
+
+    function verifyOTP() {
+      const otpInput = document.getElementById("otpInput").value;
+      if (otpInput === generatedOTP) {
+        showMessage("✅ OTP verified! Set your new password.", "success");
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "block";
+      } else {
+        showMessage("❌ Invalid OTP. Try again.", "error");
+      }
+    }
+
+    function resetPassword() {
+      const newPass = document.getElementById("newPassword").value;
+      const confirmPass = document.getElementById("confirmPassword").value;
+
+      if (newPass !== confirmPass) {
+        showMessage("❌ Passwords do not match.", "error");
+        return;
+      }
+      if (newPass.length < 8) {
+        showMessage("❌ Password must be at least 8 characters.", "error");
+        return;
+      }
+
+      showMessage("✅ Password reset successful! Redirecting...", "success");
+      setTimeout(() => {
+        window.location.href = "homepage.html"; // redirect back to login
+      }, 2000);
+    }
+
+    function showMessage(msg, type) {
+      const message = document.getElementById("message");
+      message.textContent = msg;
+      message.className = "message " + type;
+    }
+  </script>
+</body>
+</html>

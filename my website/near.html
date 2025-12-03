@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Agents Map</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+
+        .agent-popup {
+            font-size: 14px;
+        }
+
+        .agent-popup a {
+            display: inline-block;
+            margin-top: 5px;
+            background-color: #25D366;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .agent-popup a:hover {
+            background-color: #1DA851;
+        }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initialize map (centered roughly)
+    const map = L.map('map').setView([37.7749, -122.4194], 13); // Default: San Francisco
+
+    // Map tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'Map data © <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Example agents with coordinates and phone numbers
+    const agents = [
+        { name: 'Aubrey', lat: 37.7749, lng: -122.4194, phone: '+13142668392' },
+        { name: 'Taanya', lat: 37.7799, lng: -122.4294, phone: '+2349063709461' },
+        { name: 'Agent Carol', lat: 37.7849, lng: -122.4094, phone: '3333333333' }
+    ];
+
+    // Add markers
+    agents.forEach(agent => {
+        const marker = L.marker([agent.lat, agent.lng]).addTo(map);
+        marker.bindPopup(`
+            <div class="agent-popup">
+                <strong>${agent.name}</strong><br/>
+                <a href="https://wa.me/${agent.phone}" target="_blank">Open in WhatsApp</a>
+            </div>
+        `);
+    });
+</script>
+</body>
+</html>

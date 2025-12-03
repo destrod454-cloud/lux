@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Condos for Sale | VERIFIED LUXURY HOMES</title>
+  <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+  <header>
+    <div class="logo" style="display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: bold;">
+      <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="House Logo" style="width: 30px; height: 30px;">
+      Condos for Sale
+    </div>
+
+    <nav>
+      <div class="navbar">
+        <div class="dropdown">
+          <button class="dropdown-btn" onclick="toggleDropdown('listingsMenu')">Listings ▼</button>
+          <div class="dropdown-content" id="listingsMenu">
+            <a href="apartments.html">Apartments</a>
+            <a href="houses.html">Houses</a>
+            <a href="condos.html">Condos</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropdown-btn" onclick="toggleDropdown('agentsMenu')">Agents ▼</button>
+          <div class="dropdown-content" id="agentsMenu">
+            <a href="top.html">Top Agents</a>
+            <a href="near.html">Nearby Agents</a>
+            <a href="agent.html">New Agents</a>
+          </div>
+        </div>
+
+        <a href="about.html">About</a>
+        <a href="reg.html">Sign up</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" style="background: url('https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.6);">
+    <h1>Luxury Condos for Sale</h1>
+    <div class="header">
+      <h2>Modern • Beachfront • Urban — verified listings only</h2>
+    </div>
+    <div class="search-box">
+      <input type="text" placeholder="Search by city or zip">
+      <select>
+        <option>Any beds</option>
+        <option>1+ beds</option>
+        <option>2+ beds</option>
+        <option>3+ beds</option>
+      </select>
+      <button>Search</button>
+    </div>
+  </section>
+
+  <section id="listings" class="listings"></section>
+
+  <footer>
+    © 2025 VERIFIED LUXURY HOMES. Contact us +1 (314) 266-8392.
+  </footer>
+
+  <script>
+    function toggleDropdown(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.matches('.dropdown-btn')) {
+        let dropdowns = document.getElementsByClassName("dropdown-content");
+        for (let i = 0; i < dropdowns.length; i++) {
+          if (dropdowns[i].classList.contains('show')) {
+            dropdowns[i].classList.remove('show');
+          }
+        }
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const listingsContainer = document.getElementById("listings");
+
+      const condos = [
+        { img: "https://images.unsplash.com/photo-1600585154512-3d5f6d4a4e63?auto=format&fit=crop&w=1200&q=80", title: "Downtown Skyline Condo", details: "$1,150,000 • 3 Beds • 2 Baths • 1800 sqft", location: "New York, NY" },
+        { img: "https://images.unsplash.com/photo-1606813902914-7b66fb57f276?auto=format&fit=crop&w=1200&q=80", title: "Bright Urban Condo", details: "$890,000 • 2 Beds • 2 Baths • 1400 sqft", location: "Chicago, IL" },
+        { img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80", title: "Beachfront Condo View", details: "$2,100,000 • 3 Beds • 3 Baths • 2100 sqft", location: "Miami, FL" },
+        { img: "https://images.unsplash.com/photo-1617104576129-887d8b4978dd?auto=format&fit=crop&w=1200&q=80", title: "Open Concept Condo Interior", details: "$1,050,000 • 2 Beds • 2 Baths • 1600 sqft", location: "Los Angeles, CA" },
+        { img: "https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=1200&q=80", title: "City View Penthouse Condo", details: "$2,450,000 • 4 Beds • 3 Baths • 2600 sqft", location: "San Francisco, CA" },
+        { img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80", title: "Suburban Modern Condo", details: "$770,000 • 2 Beds • 2 Baths • 1350 sqft", location: "Austin, TX" },
+        { img: "https://images.unsplash.com/photo-1628744445209-bc9c59d2b91f?auto=format&fit=crop&w=1200&q=80", title: "Luxury Condo Balcony", details: "$1,950,000 • 3 Beds • 3 Baths • 1900 sqft", location: "Seattle, WA" },
+        { img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80", title: "Tropical Beach Condo", details: "$1,750,000 • 3 Beds • 3 Baths • 1850 sqft", location: "Honolulu, HI" },
+        { img: "https://images.unsplash.com/photo-1616594039964-ae2e7104d2c3?auto=format&fit=crop&w=1200&q=80", title: "Garden View Condo", details: "$950,000 • 2 Beds • 2 Baths • 1500 sqft", location: "San Diego, CA" }
+      ];
+
+      let index = 0;
+      const perLoad = 3;
+
+      function loadMore() {
+        for (let i = 0; i < perLoad; i++) {
+          const condo = condos[index % condos.length];
+          const img = new Image();
+          img.src = condo.img;
+          img.onload = () => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <img src="${condo.img}" alt="${condo.title}" style="width:100%; height:auto; border-radius:8px;">
+              <div class="info">
+                <h3>${condo.title}</h3>
+                <p>${condo.details}</p>
+                <p>${condo.location}</p>
+                <button class="cart-btn">View Details</button>
+              </div>
+            `;
+            listingsContainer.appendChild(card);
+            card.querySelector(".cart-btn").addEventListener("click", () => {
+              window.location.href = "reg.html";
+            });
+          };
+          index++;
+        }
+      }
+
+      loadMore();
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 150) {
+          loadMore();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

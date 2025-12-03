@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Properties</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 15px 25px;
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header span {
+      cursor: pointer;
+      font-size: 22px;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    header span:hover {
+      transform: scale(1.2);
+    }
+
+    .container {
+      flex: 1;
+      padding: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .saved-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-details {
+      padding: 15px;
+      flex: 1;
+    }
+
+    .card-details h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #222;
+    }
+
+    .card-details p {
+      margin: 5px 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .card-actions {
+      padding: 10px 15px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+      text-align: right;
+    }
+
+    .remove-btn {
+      padding: 8px 12px;
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .remove-btn:hover {
+      background: #a71d2a;
+    }
+
+    .empty-message {
+      margin-top: 50px;
+      text-align: center;
+      color: #777;
+      font-size: 16px;
+    }
+
+    .add-btn {
+      margin-top: 20px;
+      padding: 12px 18px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .saved-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .saved-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span onclick="goBack()">⬅</span>
+     Saved Properties
+  </header>
+
+  <div class="container">
+    <h1>My Saved Listings</h1>
+
+    <!-- Saved listings will appear here -->
+    <div id="saved-container" class="saved-container"></div>
+
+    <!-- Empty state -->
+    <div id="empty-message" class="empty-message">
+      <p>You don’t have any saved properties yet.</p>
+      <button class="add-btn" onclick="window.location.href='index.html'">
+         Save Your First Property
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Start empty for a new user
+    let savedListings = [];  
+
+    const container = document.getElementById("saved-container");
+    const emptyMessage = document.getElementById("empty-message");
+
+    // Back button function with fallback
+    function goBack() {
+      if (document.referrer !== "") {
+        window.history.back();
+      } else {
+        window.location.href = "user.html";
+      }
+    }
+
+    function renderListings() {
+      container.innerHTML = "";
+
+      if (savedListings.length > 0) {
+        emptyMessage.style.display = "none";
+        savedListings.forEach((listing, index) => {
+          const card = document.createElement("div");
+          card.classList.add("card");
+          card.innerHTML = `
+            <img src="${listing.img}" alt="${listing.title}">
+            <div class="card-details">
+              <h3>${listing.title}</h3>
+              <p> ${listing.location}</p>
+              <p>💲 ${listing.price}</p>
+            </div>
+            <div class="card-actions">
+              <button class="remove-btn" onclick="removeListing(${index})">Remove</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        emptyMessage.style.display = "block";
+      }
+    }
+
+    function removeListing(index) {
+      savedListings.splice(index, 1); 
+      renderListings();
+    }
+
+    // Initial render (will show empty state)
+    renderListings();
+  </script>
+
+</body>
+</html>

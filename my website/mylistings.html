@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Listings</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 15px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .menu a {
+      display: block;
+      padding: 12px 15px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .menu a:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .menu a.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .main-content h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .add-btn {
+      padding: 14px 20px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: #218838;
+    }
+
+    /* Placeholder content */
+    .empty-message {
+      margin-top: 40px;
+      font-size: 16px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <div class="menu">
+      <a href="home2.html">Home</a>
+      <a href="mylistings.html" class="active">My Listings</a>
+      <a href="addlisting.html">Add Listing</a>
+      <a href="settings.html">Settings</a>
+      <a href="user.html">Back</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>My Listings</h1>
+    <button class="add-btn" onclick="window.location.href='addlisting.html'">
+      + Add New Listing
+    </button>
+
+    <p class="empty-message">You don’t have any listings yet. Click "Add New Listing" to create one.</p>
+  </div>
+
+</body>
+</html>

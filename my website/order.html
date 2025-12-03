@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My House Orders</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    margin: 0;
+    padding: 30px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #334155;
+    margin-bottom: 30px;
+    font-size: 2em;
+  }
+
+  /* Orders container */
+  #emptyState {
+    text-align: center;
+    color: #64748b;
+    font-size: 1.2em;
+    margin-top: 80px;
+    display: none;
+  }
+
+  .orders-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+    display: none; /* Hidden until loaded */
+  }
+
+  .order-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    width: 220px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  }
+
+  .order-card h3 { margin: 10px 0; color: #1e293b; }
+  .order-card p { margin: 6px 0; color: #475569; font-weight: 500; }
+  .order-card button {
+    margin-top: 12px;
+    padding: 6px 12px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .order-card button:hover { background-color: #b91c1c; }
+
+  #addOrderBtn {
+    display: block;
+    margin: 40px auto 0 auto;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border: none;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  #addOrderBtn:hover { background-color: #2563eb; transform: translateY(-3px); }
+
+  /* Preloader */
+  #preloader {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: transparent;
+    display: none; /* Hidden initially */
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 9999;
+  }
+
+  /* Double-ring spinner */
+  .double-ring {
+    width: 70px;
+    height: 70px;
+    position: relative;
+  }
+
+  .double-ring::before,
+  .double-ring::after {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 6px solid #cbd5e1;
+    animation: spin 1s linear infinite;
+  }
+
+  .double-ring::before {
+    border-top-color: #3b82f6;
+  }
+
+  .double-ring::after {
+    border-bottom-color: #ef4444;
+    animation-duration: 1.5s;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  #loadingText {
+    font-size: 1.2em;
+    color: #334155;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  @media (max-width:600px){ .order-card{width:90%;} }
+</style>
+</head>
+<body>
+
+<span onclick="goBack()">⬅</span>
+<h1>My Orders</h1>
+
+<div id="emptyState">No orders yet. Start adding items!</div>
+
+<div class="orders-container" id="ordersContainer">
+  <!-- Orders will appear here dynamically -->
+</div>
+
+<button id="addOrderBtn">Browse Houses</button>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="double-ring"></div>
+  <div id="loadingText">Loading homepage...</div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem('houseOrders')) || [];
+const ordersContainer = document.getElementById('ordersContainer');
+const emptyState = document.getElementById('emptyState');
+const addOrderBtn = document.getElementById('addOrderBtn');
+const preloader = document.getElementById('preloader');
+
+function renderOrders() {
+  ordersContainer.innerHTML = '';
+  if (orders.length === 0) {
+    emptyState.style.display = 'block';
+  } else {
+    emptyState.style.display = 'none';
+    ordersContainer.style.display = 'flex';
+    orders.forEach((order, index) => {
+      const card = document.createElement('div');
+      card.className = 'order-card';
+      card.innerHTML = `
+        <h3>${order.item}</h3>
+        <p>Quantity: ${order.quantity}</p>
+        <p>Price: $${order.price.toFixed(2)}</p>
+        <button onclick="removeOrder(${index})">Remove</button>
+      `;
+      ordersContainer.appendChild(card);
+    });
+  }
+}
+
+function removeOrder(index) {
+  orders.splice(index, 1);
+  localStorage.setItem('houseOrders', JSON.stringify(orders));
+  renderOrders();
+}
+
+// Show preloader on button click
+addOrderBtn.addEventListener('click', () => {
+  preloader.style.display = 'flex';
+  setTimeout(() => {
+    window.location.href = "homepage.html"; // Replace with your homepage
+  }, 800); // simulate loading
+});
+
+// Initial render
+renderOrders();
+
+// Listen for changes in localStorage
+window.addEventListener('storage', (e) => {
+  if (e.key === 'houseOrders') {
+    orders = JSON.parse(e.newValue) || [];
+    renderOrders();
+  }
+});
+</script>
+
+</body>
+</html>

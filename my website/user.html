@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - Verified Luxury Homes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #fff;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1rem;
+    }
+
+    .sidebar h2 {
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #4a90e2;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #333;
+      padding: 0.9rem 1rem;
+      margin: 0.3rem 0;
+      border-radius: 8px;
+      transition: 0.3s;
+      display: block;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      background: #4a90e2;
+      color: #fff;
+    }
+
+    /* Main area */
+    .main { flex: 1; display: flex; flex-direction: column; }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 20px; }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #4a90e2;
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .profile-card img {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff;
+    }
+
+    .profile-card div { display: flex; flex-direction: column; }
+    .profile-card div span:first-child { font-weight: bold; font-size: 1rem; }
+    .profile-card div span:last-child { font-size: 0.8rem; opacity: 0.85; }
+
+    .header-icons {
+      display: flex; align-items: center; gap: 20px; font-size: 1.4rem; cursor: pointer; position: relative;
+    }
+
+    .header-icons span { position: relative; }
+
+    .header-icons span::after {
+      content: attr(data-count);
+      position: absolute; top: -6px; right: -10px;
+      background: red; color: #fff; font-size: 0.7rem;
+      padding: 2px 5px; border-radius: 50%; display: none;
+    }
+    .header-icons span[data-count]:not([data-count="0"])::after { display: inline-block; }
+
+    /* Dashboard content */
+    .dashboard-content {
+      padding: 2rem; flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff; padding: 1.5rem; border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+    .card h3 { margin-bottom: 0.5rem; color: #4a90e2; }
+    .card p { color: #555; font-size: 0.95rem; }
+
+    @media (max-width: 900px) {
+      .header { flex-direction: column; gap: 1rem; }
+      .header-left { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .dashboard-content { grid-template-columns: 1fr; }
+    }
+
+    /* Preloader */
+    #preloader {
+      display: none; /* Hidden by default */
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: white;
+      opacity: 0.8;
+      justify-content:center; align-items:center;
+      z-index:1000; flex-direction:column;
+      font-size:1.2rem; color:#333;
+    }
+
+    #preloader .spinner {
+      border:6px solid #f3f3f3; border-top:6px solid #4a90e2;
+      border-radius:50%; width:50px; height:50px;
+      animation: spin 1s linear infinite; margin-bottom:15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Home icon */
+    .home-icon {
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #4a90e2;
+      transition: color 0.3s;
+    }
+    .home-icon:hover { color: #357ABD; }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner"></div>
+    Loading Homepage.....
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="profile.html">My Profile</a>
+    <a href="mylistings.html">My Listings</a>
+    <a href="saved.html">Saved Properties</a>
+    <a href="order.html">Orders</a>
+    <a href="settings.html">Settings</a>
+    <a href="home2.html" id="logout">Logout</a>
+  </div>
+
+  <!-- Main area -->
+  <div class="main">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="profile-card">
+          <img src="https://i.pravatar.cc/150?img=3" alt="User">
+          <div>
+            <span id="username-display">Loading...</span>
+            <span>Premium Member</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-icons">
+        <span class="home-icon" id="home">🏠</span>
+        <span id="notification" data-count="3">🔔</span>
+        <span id="cart" data-count="2">🛒</span>
+        <span id="user">👤</span>
+      </div>
+    </div>
+
+    <!-- Dashboard content -->
+    <div class="dashboard-content">
+      <div class="card" onclick="window.location.href='mylistings.html'">
+        <h3> My Listings</h3>
+        <p id="listing-count">You don’t have any listings yet. Start uploading to see them here.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='saved.html'">
+        <h3> Saved Properties</h3>
+        <p id="saved-count">No saved properties yet. Save your first property to view it here.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='order.html'">
+        <h3>Recent Orders</h3>
+        <p id="orders-count">You don’t have any orders yet.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='settings.html'">
+        <h3> Account Settings</h3>
+        <p>Update your personal information and preferences.</p>
+      </div>
+
+      <!-- ✅ New Customer Care Button -->
+      <div class="card" onclick="window.location.href='customercare.html'">
+        <h3> Customer Care</h3>
+        <p>Need help? Contact our support team anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logout = document.getElementById('logout');
+    const home = document.getElementById('home');
+    const preloader = document.getElementById('preloader');
+
+    // ✅ Load username dynamically from localStorage (or use default)
+    const username = localStorage.getItem("username") || "Guest User";
+    document.getElementById("username-display").textContent = username;
+
+    // Logout click
+    logout.addEventListener('click', (e) => {
+      e.preventDefault();
+      preloader.style.display = "flex";
+      setTimeout(() => {
+        window.location.href = "home2.html"; // Redirect to homepage
+      }, 1000);
+    });
+
+    // Home icon click with preloader
+    home.addEventListener('click', () => {
+      preloader.style.display = "flex";
+      setTimeout(() => {
+        window.location.href = "homepage.html"; // Redirect to homepage
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>

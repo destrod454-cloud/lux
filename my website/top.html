@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Agents</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 140px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 14px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f4f6f8;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Top Agents</h1>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tanya</td>
+                    <td>
+                        <div class="dropdown">
+                            <span class="dropbtn">+234-90637-09461</span>
+                            <div class="dropdown-content">
+                                <a href="https://wa.me/+2349063709461?text=Hello%2C%20I%20saw%20your%20listings%20on%20Verified%20Luxury%20Home%20and%20I%20am%20ready%20to%20purchase." target="_blank">Open in WhatsApp</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Aubrey</td>
+                    <td>
+                        <div class="dropdown">
+                            <span class="dropbtn">+1(314)266-8392</span>
+                            <div class="dropdown-content">
+                                <a href="https://wa.me/+13142668392?text=Hello%2C%20I%20saw%20your%20listings%20on%20Verified%20Luxury%20Home%20and%20I%20am%20ready%20to%20purchase." target="_blank">Open in WhatsApp</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Agent Carol</td>
+                    <td>
+                        <div class="dropdown">
+                            <span class="dropbtn">+23470-491-97983</span>
+                            <div class="dropdown-content">
+                                <a href="https://wa.me/+2347049197983?text=Hello%2C%20I%20saw%20your%20listings%20on%20Verified%20Luxury%20Home%20and%20I%20am%20ready%20to%20purchase." target="_blank">Open in WhatsApp</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Add more agents here with the same message format -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

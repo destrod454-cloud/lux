@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified Luxury Homes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f7f7; color: #333; overflow-x: hidden; }
+
+  /* HEADER */
+  header {
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: bold; color: #333; }
+  .logo img { width: 35px; height: 35px; }
+
+  nav ul { list-style: none; display: flex; align-items: center; gap: 2rem; }
+  nav ul li { position: relative; }
+  nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  nav ul li a:hover { color: #4a90e2; }
+
+  /* DROPDOWNS */
+  nav ul li ul {
+    display: none;
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    top: 2.5rem;
+    left: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 160px;
+  }
+  nav ul li:hover ul { display: block; }
+  nav ul li ul li { padding: 0.8rem 1rem; white-space: nowrap; }
+  nav ul li ul li:hover { background: #f0f0f0; }
+
+  .login-btn {
+    background: #4a90e2;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .login-btn:hover { background: #357ABD; }
+
+  /* HERO */
+  .hero {
+    background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: auto;
+  }
+  .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+  .hero button {
+    background: #4a90e2;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .hero button:hover { background: #357ABD; }
+
+  /* LISTINGS */
+  .listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 3rem 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.5s;
+    opacity: 0;
+  }
+  .card.show { opacity: 1; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 10px 18px rgba(0,0,0,0.2); }
+  .card img { width: 100%; height: 220px; object-fit: cover; }
+  .card .info { padding: 1.2rem; }
+  .info h3 { margin: 0 0 0.5rem; color: #222; font-size: 1.2rem; }
+  .info p { margin: 0.3rem 0; color: #555; }
+
+  /* FOOTER */
+  footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+  }
+  .customer-care {
+    display: inline-block;
+    margin-top: 1rem;
+    background: #4a90e2;
+    color: #fff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .customer-care:hover { background: #357ABD; }
+
+  /* SPINNER */
+  #spinner {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .loader {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #4a90e2;
+    border-radius: 50%;
+    width: 60px; height: 60px;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* ============================
+   MOBILE RESPONSIVENESS
+=============================*/
+
+/* Tablets */
+@media (max-width: 992px) {
+  header {
+    padding: 1rem 1.5rem;
+  }
+  nav ul {
+    gap: 1.2rem;
+  }
+  .hero {
+    padding: 6rem 1.5rem;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #fff;
+    width: 250px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    border-radius: 0 0 0 15px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  nav.active {
+    transform: translateX(0);
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  nav ul li ul {
+    position: static;
+    box-shadow: none;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: block;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+    position: relative;
+  }
+  .hamburger span {
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background: #333;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+  .hamburger span:nth-child(1) { top: 0; }
+  .hamburger span:nth-child(2) { top: 9px; }
+  .hamburger span:nth-child(3) { top: 18px; }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* Logo spacing */
+  header {
+    justify-content: space-between;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 5rem 1rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .hero button {
+    padding: 0.8rem 1.5rem;
+  }
+
+  /* Listings Grid */
+  .listings {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+  }
+  .card img {
+    height: 190px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .hero {
+    padding: 4rem 1rem;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .hero p {
+    font-size: 0.95rem;
+  }
+  .login-btn {
+    padding: 0.5rem 1rem;
+  }
+  .card img {
+    height: 160px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="Logo">
+    Verified Luxury Homes
+  </div>
+  <nav>
+    <ul>
+      <li><a id="homeLink">Home</a></li>
+      <li>
+        <a href="#">Listings ▼</a>
+        <ul>
+          <li><a href="listings.html">All Listings</a></li>
+          <li><a href="featured.html">Featured Homes</a></li>
+          <li><a href="rentals.html">For Rent</a></li>
+          <li><a href="sales.html">For Sale</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Agents ▼</a>
+        <ul>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="join.html">Join Our Team</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="about.html">About Us</a>
+      </li>
+    </ul>
+  </nav>
+   <div class="hamburger" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+  <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Find Your Dream Home Today</h1>
+    <p>Browse verified luxury listings across the nation — quality homes at affordable prices.</p>
+    <button onclick="window.location.href='listings.html'">Explore Listings</button>
+  </div>
+</section>
+
+<div id="spinner"><div class="loader"></div></div>
+
+<section class="listings" id="listings"></section>
+
+<footer>
+  <p>© 2025 VERIFIED LUXURY HOMES. All Rights Reserved.</p>
+  <a class="customer-care" href="mailto:destrohomes@support.com?subject=Customer%20Inquiry">Customer Care</a>
+</footer>
+
+<script>
+const listings = document.getElementById('listings');
+const spinner = document.getElementById('spinner');
+
+let houseData = [
+  {img:"https://plus.unsplash.com/premium_photo-1717026836061-32ec43465f9b?q=80&w=870&auto=format&fit=crop",title:"Modern 3BR in Downtown",price:"$4,200 • 3 Beds • 2 Baths • 1400 sqft",location:"Austin, TX"},
+  {img:"https://media.istockphoto.com/id/2233855856/photo/modern-bedroom-with-no-people.jpg?s=1024x1024&w=is&k=20&c=0DdVJeRDLnNkszU1ibAr8Qy6Ef1mhu_zj0sKl6vHD2Q=",title:"Cozy Cottage with Garden",price:"$2,850 • 2 Beds • 1 Bath • 980 sqft",location:"Savannah, GA"},
+  {img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=60",title:"Luxury Condo, Rooftop Pool",price:"$7,600 • 2 Beds • 2 Baths • 1250 sqft",location:"Miami, FL"},
+  {img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=870&q=80",title:"Suburban Family Home",price:"$3,500 • 4 Beds • 3 Baths • 2000 sqft",location:"Denver, CO"},
+  {img:"https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=800&q=60",title:"Beachfront Villa",price:"$4,500 • 5 Beds • 4 Baths • 3500 sqft",location:"Malibu, CA"},
+  {img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&w=800&q=60",title:"Urban Loft Apartment",price:"$6,500 • 2 Beds • 1 Bath • 1100 sqft",location:"New York, NY"},
+  {img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&w=800&q=60",title:"Mountain Cabin Retreat",price:"$4,200 • 3 Beds • 2 Baths • 1600 sqft",location:"Aspen, CO"},
+  {img:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&w=800&q=60",title:"Modern Glass House",price:"$1,350 • 4 Beds • 3 Baths • 2800 sqft",location:"Los Angeles, CA"},
+  {img:"https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&w=800&q=60",title:"Rustic Farmhouse",price:"$3,250 • 3 Beds • 2 Baths • 1700 sqft",location:"Nashville, TN"}
+];
+
+let loadedCount = 0;
+
+function loadMoreHouses(count=3) {
+  for (let i=0; i<count; i++) {
+    const house = houseData[loadedCount % houseData.length];
+    loadedCount++;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${house.img}" alt="${house.title}">
+      <div class="info">
+        <h3>${house.title}</h3>
+        <p>${house.price}</p>
+        <p>${house.location}</p>
+      </div>
+    `;
+    listings.appendChild(card);
+    setTimeout(()=> card.classList.add('show'), 100);
+  }
+}
+
+// INFINITE SCROLL
+window.addEventListener('scroll', () => {
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+    loadMoreHouses(3);
+  }
+});
+
+// SPINNER ON HOME CLICK
+document.getElementById('homeLink').addEventListener('click', () => {
+  spinner.style.display = 'flex';
+  listings.innerHTML = '';
+  loadedCount = 0;
+  setTimeout(() => {
+    loadMoreHouses(6);
+    spinner.style.display = 'none';
+  }, 1200);
+});
+
+// INITIAL LOAD
+loadMoreHouses(6);
+function toggleMenu() {
+  document.querySelector("nav").classList.toggle("active");
+  document.querySelector(".hamburger").classList.toggle("active");
+}
+</script>
+</body>
+</html>
